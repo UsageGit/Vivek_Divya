@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivek &amp; Divya — Wedding Invitation</title>
+  <!-- WhatsApp & Social Link Preview -->
+  <meta name="description" content="Together with our families, we joyfully invite you to celebrate the wedding of Vivek & Divya on Sunday, 27 December 2026 at Shagun Lawns, Chalisgaon." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vivek &amp; Divya — Wedding Invitation" />
+  <meta property="og:description" content="Sunday, 27 December 2026 · 12:35 PM · Shagun Lawns, Chalisgaon. Tap the gold wax seal to open your invitation." />
+  <meta property="og:image" content="assets/images/envelope-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vivek &amp; Divya — Wedding Invitation" />
+  <meta name="twitter:description" content="Sunday, 27 December 2026 · 12:35 PM · Shagun Lawns, Chalisgaon." />
+  <meta name="twitter:image" content="assets/images/envelope-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Karla:wght@300;400;600&family=Marcellus&family=Tangerine:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="is-locked">
+  <!-- ============ FLOATING MUSIC TOGGLE ============ -->
+  <button
+    id="music-toggle"
+    class="music-toggle is-muted"
+    type="button"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    <span class="music-toggle__ring" aria-hidden="true"></span>
+    <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+      <line class="music-slash" x1="3" y1="3" x2="21" y2="21" />
+    </svg>
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <!-- ============ SECTION 1: PALACE ENVELOPE SPLASH ============ -->
+  <div id="envelope" class="envelope" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="envelope__media">
+      <img src="assets/images/envelope-cover.jpg" alt="Ivory wedding envelope with gold wax seal" class="envelope__img" />
+      <div class="envelope__vignette" aria-hidden="true"></div>
+    </div>
+
+    <!-- Opening burst canvas + golden sunburst -->
+    <canvas id="envelope-canvas" class="envelope__canvas" aria-hidden="true"></canvas>
+    <div class="envelope__rings" aria-hidden="true">
+      <span class="envelope__ring"></span>
+      <span class="envelope__ring"></span>
+      <span class="envelope__ring"></span>
+    </div>
+    <div class="envelope__flare" aria-hidden="true"></div>
+
+    <!-- Interactive Wax Seal Hotspot -->
+    <button
+      id="envelope-seal"
+      class="envelope__seal"
+      type="button"
+      aria-label="Tap the seal to open the invitation"
+    >
+      <span class="envelope__glow" aria-hidden="true"></span>
+      <span class="envelope__seal-ring" aria-hidden="true"></span>
+      <span class="envelope__hint">Tap the seal to open</span>
+    </button>
+
+    <button id="envelope-skip" class="envelope__skip glass-plate" type="button">
+      Skip
+    </button>
+  </div>
+
+  <!-- ============ MAIN INVITATION PAGE ============ -->
+  <main class="page">
+    <!-- ============ SECTION 2: HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/images/hero-palace.jpg" alt="" class="hero__palace" />
+      </div>
+      <div class="hero__wash" aria-hidden="true"></div>
+
+      <!-- Drifting light haze bands -->
+      <div class="haze haze--one" aria-hidden="true"></div>
+      <div class="haze haze--two" aria-hidden="true"></div>
+
+      <!-- Gliding minimalist birds -->
+      <div class="birds" aria-hidden="true">
+        <svg class="bird bird--1" viewBox="0 0 60 24"><path d="M2 16 Q16 2 30 14 Q44 2 58 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="bird bird--2" viewBox="0 0 60 24"><path d="M2 16 Q16 2 30 14 Q44 2 58 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="bird bird--3" viewBox="0 0 60 24"><path d="M2 16 Q16 2 30 14 Q44 2 58 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+
+      <!-- Rising sky lanterns & falling petals (hydrated via JS) -->
+      <div class="lanterns" id="hero-lanterns" aria-hidden="true"></div>
+      <div class="petals" id="hero-petals" aria-hidden="true"></div>
+
+      <!-- Swaying bougainvillea corners -->
+      <div class="bloom bloom--tl" aria-hidden="true">
+        <svg viewBox="0 0 280 220" fill="none">
+          <path d="M-10 10 C40 30, 100 20, 155 68 C190 98, 220 96, 255 112" stroke="#6d5648" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+          <path d="M35 28 C58 68, 72 108, 105 142" stroke="#6d5648" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+          <path d="M110 42 C128 74, 150 96, 178 122" stroke="#6d5648" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <!-- Sage leaves -->
+          <g fill="#9eb79b" opacity="0.72">
+            <ellipse cx="48" cy="18" rx="18" ry="8" transform="rotate(-24 48 18)"/>
+            <ellipse cx="98" cy="46" rx="16" ry="7" transform="rotate(28 98 46)"/>
+            <ellipse cx="70" cy="88" rx="17" ry="7" transform="rotate(-48 70 88)"/>
+            <ellipse cx="145" cy="54" rx="15" ry="6.5" transform="rotate(14 145 54)"/>
+            <ellipse cx="195" cy="96" rx="14" ry="6" transform="rotate(-26 195 96)"/>
+            <ellipse cx="22" cy="60" rx="14" ry="6" transform="rotate(35 22 60)"/>
+          </g>
+          <!-- Bougainvillea blossoms -->
+          <g>
+            <circle cx="24" cy="34" r="18" fill="#e89cb0" opacity="0.82"/>
+            <circle cx="42" cy="48" r="14" fill="#f3c1cd" opacity="0.88"/>
+            <circle cx="14" cy="56" r="12" fill="#d9728d" opacity="0.72"/>
+            <circle cx="84" cy="30" r="16" fill="#eea8b8" opacity="0.8"/>
+            <circle cx="104" cy="24" r="11" fill="#d86d88" opacity="0.75"/>
+            <circle cx="62" cy="66" r="13" fill="#f4cad5" opacity="0.86"/>
+            <circle cx="128" cy="70" r="15" fill="#e89cb0" opacity="0.78"/>
+            <circle cx="148" cy="80" r="11" fill="#f6d5de" opacity="0.88"/>
+            <circle cx="168" cy="108" r="12" fill="#e593a8" opacity="0.76"/>
+            <circle cx="96" cy="128" r="11" fill="#eea8b8" opacity="0.78"/>
+            <circle cx="218" cy="104" r="10" fill="#f2bcc9" opacity="0.75"/>
+            <circle cx="238" cy="112" r="8" fill="#df8299" opacity="0.72"/>
+            <!-- Tiny cream stamen dots -->
+            <g fill="#fdfbf5" opacity="0.9">
+              <circle cx="24" cy="34" r="2.2"/><circle cx="84" cy="30" r="2"/><circle cx="128" cy="70" r="2"/><circle cx="62" cy="66" r="1.8"/><circle cx="168" cy="108" r="1.8"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="bloom bloom--br" aria-hidden="true">
+        <svg viewBox="0 0 280 220" fill="none">
+          <path d="M-10 10 C40 30, 100 20, 155 68 C190 98, 220 96, 255 112" stroke="#6d5648" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+          <path d="M35 28 C58 68, 72 108, 105 142" stroke="#6d5648" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+          <g fill="#9eb79b" opacity="0.72">
+            <ellipse cx="48" cy="18" rx="18" ry="8" transform="rotate(-24 48 18)"/>
+            <ellipse cx="98" cy="46" rx="16" ry="7" transform="rotate(28 98 46)"/>
+            <ellipse cx="70" cy="88" rx="17" ry="7" transform="rotate(-48 70 88)"/>
+            <ellipse cx="145" cy="54" rx="15" ry="6.5" transform="rotate(14 145 54)"/>
+          </g>
+          <g>
+            <circle cx="24" cy="34" r="18" fill="#e89cb0" opacity="0.82"/>
+            <circle cx="42" cy="48" r="14" fill="#f3c1cd" opacity="0.88"/>
+            <circle cx="84" cy="30" r="16" fill="#eea8b8" opacity="0.8"/>
+            <circle cx="128" cy="70" r="15" fill="#e89cb0" opacity="0.78"/>
+            <circle cx="168" cy="108" r="12" fill="#e593a8" opacity="0.76"/>
+            <circle cx="96" cy="128" r="11" fill="#eea8b8" opacity="0.78"/>
+            <g fill="#fdfbf5" opacity="0.9">
+              <circle cx="24" cy="34" r="2.2"/><circle cx="84" cy="30" r="2"/><circle cx="128" cy="70" r="2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Centered hero typography -->
+      <div class="hero__content">
+        <p class="hero__kicker" data-bind="heroKicker">TOGETHER WITH OUR FAMILIES</p>
+        <h1 class="hero__names">
+          <span class="hero__name" data-bind="firstName1">Vivek</span>
+          <span class="hero__amp">&amp;</span>
+          <span class="hero__name" data-bind="firstName2">Divya</span>
+        </h1>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <p class="hero__date shimmer-gold" data-bind="weddingDateLongUpper">SUNDAY, 27 DECEMBER 2026</p>
+        <a href="#events" class="hero__cta glass-plate">Save the Date</a>
+      </div>
+
+      <a href="#invite" class="hero__scroll" aria-label="Scroll to invitation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ============ SECTION 3: INVITATION / BLESSING CARD ============ -->
+    <section class="invite" id="invite">
+      <div class="invite__backdrop" aria-hidden="true">
+        <svg class="invite__pavilion" viewBox="0 0 360 360" fill="none">
+          <g opacity="0.16" fill="#c7b299">
+            <path d="M90 150 Q180 40 270 150 Z"/>
+            <rect x="82" y="150" width="196" height="12" rx="4"/>
+            <rect x="96" y="162" width="14" height="170"/>
+            <rect x="173" y="162" width="14" height="170"/>
+            <rect x="250" y="162" width="14" height="170"/>
+            <path d="M110 210 Q141 168 173 210" stroke="#ae8633" stroke-width="3" fill="none"/>
+            <path d="M187 210 Q218 168 250 210" stroke="#ae8633" stroke-width="3" fill="none"/>
+            <circle cx="180" cy="70" r="10"/>
+            <path d="M180 42 L180 60" stroke="#ae8633" stroke-width="3"/>
+          </g>
+        </svg>
+        <svg class="invite__foliage" viewBox="0 0 280 340" fill="none">
+          <g fill="#9eb79b" opacity="0.24">
+            <ellipse cx="40" cy="80" rx="50" ry="18" transform="rotate(-35 40 80)"/>
+            <ellipse cx="78" cy="145" rx="46" ry="16" transform="rotate(20 78 145)"/>
+            <ellipse cx="32" cy="210" rx="54" ry="18" transform="rotate(-28 32 210)"/>
+            <ellipse cx="88" cy="268" rx="42" ry="14" transform="rotate(15 88 268)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="invite__stage">
+        <!-- Hanging Jhumar Ornaments -->
+        <div class="jhumar jhumar--left" aria-hidden="true">
+          <svg viewBox="0 0 80 150" fill="none">
+            <line x1="40" y1="0" x2="40" y2="38" stroke="#c89e47" stroke-width="1.6"/>
+            <circle cx="40" cy="40" r="5" fill="#fdfbf5" stroke="#c89e47" stroke-width="1.4"/>
+            <path d="M16 68 Q40 42 64 68 Z" fill="#f3c4cf" stroke="#c89e47" stroke-width="1.4"/>
+            <path d="M22 68 Q40 82 58 68" fill="#e59db0" stroke="#c89e47" stroke-width="1"/>
+            <g stroke="#d8b765" stroke-width="1">
+              <line x1="20" y1="68" x2="18" y2="108"/><line x1="30" y1="73" x2="29" y2="120"/>
+              <line x1="40" y1="75" x2="40" y2="132"/><line x1="50" y1="73" x2="51" y2="120"/>
+              <line x1="60" y1="68" x2="62" y2="108"/>
+            </g>
+            <g fill="#fdfbf5" stroke="#c89e47" stroke-width="0.9">
+              <circle cx="18" cy="110" r="3.2"/><circle cx="29" cy="122" r="3.2"/>
+              <circle cx="40" cy="134" r="4"/><circle cx="51" cy="122" r="3.2"/><circle cx="62" cy="110" r="3.2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="jhumar jhumar--right" aria-hidden="true">
+          <svg viewBox="0 0 80 150" fill="none">
+            <line x1="40" y1="0" x2="40" y2="38" stroke="#c89e47" stroke-width="1.6"/>
+            <circle cx="40" cy="40" r="5" fill="#fdfbf5" stroke="#c89e47" stroke-width="1.4"/>
+            <path d="M16 68 Q40 42 64 68 Z" fill="#f3c4cf" stroke="#c89e47" stroke-width="1.4"/>
+            <path d="M22 68 Q40 82 58 68" fill="#e59db0" stroke="#c89e47" stroke-width="1"/>
+            <g stroke="#d8b765" stroke-width="1">
+              <line x1="20" y1="68" x2="18" y2="108"/><line x1="30" y1="73" x2="29" y2="120"/>
+              <line x1="40" y1="75" x2="40" y2="132"/><line x1="50" y1="73" x2="51" y2="120"/>
+              <line x1="60" y1="68" x2="62" y2="108"/>
+            </g>
+            <g fill="#fdfbf5" stroke="#c89e47" stroke-width="0.9">
+              <circle cx="18" cy="110" r="3.2"/><circle cx="29" cy="122" r="3.2"/>
+              <circle cx="40" cy="134" r="4"/><circle cx="51" cy="122" r="3.2"/><circle cx="62" cy="110" r="3.2"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Scalloped Rose-Gold Mughal Arch Card -->
+        <div class="invite__card reveal-group">
+          <div class="invite__arch-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 700" preserveAspectRatio="none" class="invite__arch-svg">
+              <defs>
+                <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9e7426"/>
+                  <stop offset="28%" stop-color="#edd996"/>
+                  <stop offset="52%" stop-color="#b68a32"/>
+                  <stop offset="78%" stop-color="#f2e1a6"/>
+                  <stop offset="100%" stop-color="#8e661f"/>
+                </linearGradient>
+                <linearGradient id="archRose" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#eab6c4"/>
+                  <stop offset="50%" stop-color="#df93a8"/>
+                  <stop offset="100%" stop-color="#eab6c4"/>
+                </linearGradient>
+                <linearGradient id="archBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fffdf8"/>
+                  <stop offset="55%" stop-color="#fdf4e6"/>
+                  <stop offset="100%" stop-color="#f9e6ec"/>
+                </linearGradient>
+                <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="65%" stop-color="#f5ecd8"/>
+                  <stop offset="100%" stop-color="#cbb485"/>
+                </radialGradient>
+              </defs>
+              <!-- Outer lush scalloped rose-pink silhouette -->
+              <path
+                d="M230 10
+                   C252 38, 274 52, 300 50
+                   C314 68, 336 74, 360 70
+                   C370 92, 392 104, 412 108
+                   C426 124, 434 146, 434 170
+                   L434 612
+                   C434 640, 416 654, 390 654
+                   L298 654 C272 654, 250 670, 230 688
+                   C210 670, 188 654, 162 654
+                   L70 654 C44 654, 26 640, 26 612
+                   L26 170
+                   C26 146, 34 124, 48 108
+                   C68 104, 90 92, 100 70
+                   C124 74, 146 68, 160 50
+                   C186 52, 208 38, 230 10 Z"
+                fill="url(#archBg)"
+                stroke="url(#archGold)"
+                stroke-width="4"
+              />
+              <!-- Secondary rose-enamel scalloped inlay -->
+              <path
+                d="M230 24
+                   C250 48, 270 62, 294 61
+                   C308 77, 328 84, 350 81
+                   C360 101, 380 112, 398 117
+                   C412 132, 419 152, 419 174
+                   L419 606
+                   C419 628, 405 640, 384 640
+                   L292 640 C270 640, 248 654, 230 670
+                   C212 654, 190 640, 168 640
+                   L76 640 C55 640, 41 628, 41 606
+                   L41 174
+                   C41 152, 48 132, 62 117
+                   C80 112, 100 101, 110 81
+                   C132 84, 152 77, 166 61
+                   C190 62, 210 48, 230 24 Z"
+                fill="none"
+                stroke="url(#archRose)"
+                stroke-width="7"
+                opacity="0.65"
+              />
+              <!-- Fine antique gold hairline inner border -->
+              <path
+                d="M230 34
+                   C248 56, 268 70, 290 69
+                   C304 85, 322 92, 344 90
+                   C354 108, 372 119, 390 124
+                   C402 138, 409 156, 409 176
+                   L409 600
+                   C409 620, 397 630, 378 630
+                   L288 630 C268 630, 247 643, 230 658
+                   C213 643, 192 630, 172 630
+                   L82 630 C63 630, 51 620, 51 600
+                   L51 176
+                   C51 156, 58 138, 70 124
+                   C88 119, 106 108, 116 90
+                   C138 92, 156 85, 170 69
+                   C192 70, 212 56, 230 34 Z"
+                fill="none"
+                stroke="url(#archGold)"
+                stroke-width="1.6"
+              />
+              <!-- Gold scrollwork crest at top apex -->
+              <g transform="translate(230 22)">
+                <path d="M-26 6 Q-12 -10 0 -16 Q12 -10 26 6" fill="none" stroke="url(#archGold)" stroke-width="2"/>
+                <circle cx="0" cy="-4" r="9" fill="#f3c1cd" stroke="url(#archGold)" stroke-width="1.8"/>
+                <circle cx="0" cy="-4" r="4" fill="url(#pearlGrad)"/>
+              </g>
+              <!-- Symmetrical corner rose-floral clusters -->
+              <g transform="translate(56 126)">
+                <circle cx="0" cy="0" r="11" fill="#e9a2b5" stroke="url(#archGold)" stroke-width="1.1"/>
+                <circle cx="-10" cy="14" r="7" fill="#f5cad6" opacity="0.9"/>
+                <circle cx="12" cy="-10" r="7" fill="#f5cad6" opacity="0.9"/>
+                <ellipse cx="-14" cy="-6" rx="9" ry="4" transform="rotate(-35 -14 -6)" fill="#9eb79b" opacity="0.8"/>
+                <circle cx="0" cy="0" r="3" fill="url(#pearlGrad)"/>
+              </g>
+              <g transform="translate(404 126) scale(-1 1)">
+                <circle cx="0" cy="0" r="11" fill="#e9a2b5" stroke="url(#archGold)" stroke-width="1.1"/>
+                <circle cx="-10" cy="14" r="7" fill="#f5cad6" opacity="0.9"/>
+                <circle cx="12" cy="-10" r="7" fill="#f5cad6" opacity="0.9"/>
+                <ellipse cx="-14" cy="-6" rx="9" ry="4" transform="rotate(-35 -14 -6)" fill="#9eb79b" opacity="0.8"/>
+                <circle cx="0" cy="0" r="3" fill="url(#pearlGrad)"/>
+              </g>
+              <!-- Bottom corner clusters -->
+              <g transform="translate(56 622)">
+                <circle cx="0" cy="0" r="9" fill="#e9a2b5" stroke="url(#archGold)" stroke-width="1"/>
+                <circle cx="12" cy="8" r="6" fill="#f5cad6" opacity="0.9"/>
+                <circle cx="0" cy="0" r="2.6" fill="url(#pearlGrad)"/>
+              </g>
+              <g transform="translate(404 622) scale(-1 1)">
+                <circle cx="0" cy="0" r="9" fill="#e9a2b5" stroke="url(#archGold)" stroke-width="1"/>
+                <circle cx="12" cy="8" r="6" fill="#f5cad6" opacity="0.9"/>
+                <circle cx="0" cy="0" r="2.6" fill="url(#pearlGrad)"/>
+              </g>
+              <!-- Bottom ornate finial drop -->
+              <g transform="translate(230 668)">
+                <circle cx="0" cy="0" r="8" fill="#f3c1cd" stroke="url(#archGold)" stroke-width="1.6"/>
+                <circle cx="0" cy="0" r="3.4" fill="url(#pearlGrad)"/>
+                <ellipse cx="0" cy="17" rx="4.5" ry="6.5" fill="url(#pearlGrad)" stroke="#a87f2d" stroke-width="0.9"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="invite__inner">
+            <p class="invite__blessing reveal-item" data-bind="blessingLine">With the blessings of the divine</p>
+            <p class="invite__lead reveal-item" data-bind="inviteLine">
+              we request the honour of your presence at the wedding celebration of
+            </p>
+
+            <!-- Pastel Gold Lotus Emblem -->
+            <div class="lotus reveal-item" aria-hidden="true">
+              <svg viewBox="0 0 80 44" fill="none">
+                <path d="M40 6 C46 16, 48 26, 40 36 C32 26, 34 16, 40 6Z" fill="#f4c5d2" stroke="#c39a42" stroke-width="1.2"/>
+                <path d="M40 36 C28 32, 22 20, 26 11 C34 17, 38 26, 40 36Z" fill="#f8d8e1" stroke="#c39a42" stroke-width="1.1"/>
+                <path d="M40 36 C52 32, 58 20, 54 11 C46 17, 42 26, 40 36Z" fill="#f8d8e1" stroke="#c39a42" stroke-width="1.1"/>
+                <path d="M40 36 C20 38, 10 30, 12 22 C24 23, 33 28, 40 36Z" fill="#fce8ee" stroke="#c39a42" stroke-width="1"/>
+                <path d="M40 36 C60 38, 70 30, 68 22 C56 23, 47 28, 40 36Z" fill="#fce8ee" stroke="#c39a42" stroke-width="1"/>
+                <circle cx="40" cy="39" r="2.2" fill="#d8b765"/>
+              </svg>
+            </div>
+
+            <div class="invite__person reveal-item">
+              <h2 class="invite__name" data-bind="firstName1">Priya</h2>
+              <p class="invite__parents" data-bind="relation1">D/O Mr. Anil &amp; Mrs. Neeta Gupta</p>
+            </div>
+
+            <p class="invite__amp reveal-item">&amp;</p>
+
+            <div class="invite__person reveal-item">
+              <h2 class="invite__name" data-bind="firstName2">Rohan</h2>
+              <p class="invite__parents" data-bind="relation2">S/O Mr. Rajesh &amp; Mrs. Sunita Sharma</p>
+            </div>
+
+            <div class="lotus lotus--sm reveal-item" aria-hidden="true">
+              <svg viewBox="0 0 80 44" fill="none">
+                <path d="M40 6 C46 16, 48 26, 40 36 C32 26, 34 16, 40 6Z" fill="#f4c5d2" stroke="#c39a42" stroke-width="1.2"/>
+                <path d="M40 36 C28 32, 22 20, 26 11 C34 17, 38 26, 40 36Z" fill="#f8d8e1" stroke="#c39a42" stroke-width="1.1"/>
+                <path d="M40 36 C52 32, 58 20, 54 11 C46 17, 42 26, 40 36Z" fill="#f8d8e1" stroke="#c39a42" stroke-width="1.1"/>
+                <circle cx="40" cy="39" r="2" fill="#d8b765"/>
+              </svg>
+            </div>
+
+            <div class="invite__when reveal-item">
+              <p class="invite__date" data-bind="weddingDateShort">12th May 2027</p>
+              <p class="invite__time" data-bind="weddingTime">7:00 PM</p>
+              <p class="invite__venue" data-bind="venueName">Hotel Grand Palace, Jaipur</p>
+            </div>
+
+            <a id="invite-map" class="pill-btn reveal-item" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>View on Map</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: OUR EVENTS ============ -->
+    <section class="band band--events" id="events">
+      <!-- Floating heritage ornaments -->
+      <div class="events__decor" aria-hidden="true">
+        <div class="decor decor--ch1">
+          <svg viewBox="0 0 70 110" fill="none">
+            <line x1="35" y1="0" x2="35" y2="26" stroke="#c39a42" stroke-width="1.4"/>
+            <path d="M12 52 Q35 24 58 52 Z" fill="#f6d5de" stroke="#c39a42" stroke-width="1.2"/>
+            <line x1="18" y1="52" x2="18" y2="86" stroke="#c39a42" stroke-width="1"/>
+            <line x1="35" y1="52" x2="35" y2="96" stroke="#c39a42" stroke-width="1"/>
+            <line x1="52" y1="52" x2="52" y2="86" stroke="#c39a42" stroke-width="1"/>
+            <circle cx="18" cy="88" r="3" fill="#fdfbf5" stroke="#c39a42"/>
+            <circle cx="35" cy="98" r="3.6" fill="#fdfbf5" stroke="#c39a42"/>
+            <circle cx="52" cy="88" r="3" fill="#fdfbf5" stroke="#c39a42"/>
+          </svg>
+        </div>
+        <div class="decor decor--ch2">
+          <svg viewBox="0 0 70 110" fill="none">
+            <line x1="35" y1="0" x2="35" y2="26" stroke="#c39a42" stroke-width="1.4"/>
+            <path d="M12 52 Q35 24 58 52 Z" fill="#f6d5de" stroke="#c39a42" stroke-width="1.2"/>
+            <line x1="18" y1="52" x2="18" y2="86" stroke="#c39a42" stroke-width="1"/>
+            <line x1="35" y1="52" x2="35" y2="96" stroke="#c39a42" stroke-width="1"/>
+            <line x1="52" y1="52" x2="52" y2="86" stroke="#c39a42" stroke-width="1"/>
+            <circle cx="18" cy="88" r="3" fill="#fdfbf5" stroke="#c39a42"/>
+            <circle cx="35" cy="98" r="3.6" fill="#fdfbf5" stroke="#c39a42"/>
+            <circle cx="52" cy="88" r="3" fill="#fdfbf5" stroke="#c39a42"/>
+          </svg>
+        </div>
+        <div class="decor decor--nazar1">
+          <svg viewBox="0 0 56 110" fill="none">
+            <line x1="28" y1="0" x2="28" y2="24" stroke="#c39a42" stroke-width="1.3"/>
+            <circle cx="28" cy="40" r="15" fill="#d5e2f1" stroke="#c39a42" stroke-width="1.2"/>
+            <circle cx="28" cy="40" r="7" fill="#fdfbf5"/>
+            <circle cx="28" cy="40" r="3.5" fill="#4f6fa3"/>
+            <line x1="28" y1="55" x2="28" y2="90" stroke="#c39a42" stroke-width="1.1"/>
+            <circle cx="28" cy="93" r="4" fill="#f3c4cf" stroke="#c39a42"/>
+          </svg>
+        </div>
+        <div class="decor decor--nazar2">
+          <svg viewBox="0 0 56 110" fill="none">
+            <line x1="28" y1="0" x2="28" y2="24" stroke="#c39a42" stroke-width="1.3"/>
+            <circle cx="28" cy="40" r="15" fill="#f8d8bf" stroke="#c39a42" stroke-width="1.2"/>
+            <circle cx="28" cy="40" r="7" fill="#fdfbf5"/>
+            <circle cx="28" cy="40" r="3.5" fill="#ae8633"/>
+            <line x1="28" y1="55" x2="28" y2="90" stroke="#c39a42" stroke-width="1.1"/>
+            <circle cx="28" cy="93" r="4" fill="#f3c4cf" stroke="#c39a42"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <header class="head">
+          <h2 class="head__title">Our Events</h2>
+          <p class="head__note">A celebration journey, in three ceremonies</p>
+          <div class="flourish" aria-hidden="true">
+            <svg viewBox="0 0 320 34" fill="none">
+              <defs>
+                <linearGradient id="flGold" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#c89e47" stop-opacity="0.15"/>
+                  <stop offset="30%" stop-color="#d4ad55"/>
+                  <stop offset="50%" stop-color="#9f7524"/>
+                  <stop offset="70%" stop-color="#d4ad55"/>
+                  <stop offset="100%" stop-color="#c89e47" stop-opacity="0.15"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 17 C42 17, 62 6, 86 12 C104 16, 114 25, 134 18 M48 16 C64 26, 84 28, 102 18 M92 12 C104 4, 120 7, 130 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M308 17 C278 17, 258 6, 234 12 C216 16, 206 25, 186 18 M272 16 C256 26, 236 28, 218 18 M228 12 C216 4, 200 7, 190 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="144" cy="21" rx="7" ry="3.2" transform="rotate(-24 144 21)" fill="#9eb79b"/>
+              <ellipse cx="176" cy="21" rx="7" ry="3.2" transform="rotate(24 176 21)" fill="#9eb79b"/>
+              <path d="M160 5 C165 12, 166 19, 160 27 C154 19, 155 12, 160 5Z" fill="#e99cb2" stroke="#a67c2c" stroke-width="1"/>
+              <path d="M160 27 C148 24, 142 16, 146 10 C152 13, 157 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <path d="M160 27 C172 24, 178 16, 174 10 C168 13, 163 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <circle cx="160" cy="20" r="2.2" fill="#f7e3a2"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="events-list" id="events-list">
+          <!-- Populated dynamically from config.js with 3D swinging fan cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: GALLERY ============ -->
+    <section class="band band--gallery" id="gallery">
+      <div class="wrap wrap--narrow">
+        <header class="head">
+          <h2 class="head__title">Our Moments</h2>
+          <p class="head__note">A few quiet frames before the music begins</p>
+          <div class="flourish" aria-hidden="true">
+            <svg viewBox="0 0 320 34" fill="none">
+              <path d="M12 17 C42 17, 62 6, 86 12 C104 16, 114 25, 134 18 M48 16 C64 26, 84 28, 102 18 M92 12 C104 4, 120 7, 130 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M308 17 C278 17, 258 6, 234 12 C216 16, 206 25, 186 18 M272 16 C256 26, 236 28, 218 18 M228 12 C216 4, 200 7, 190 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="144" cy="21" rx="7" ry="3.2" transform="rotate(-24 144 21)" fill="#9eb79b"/>
+              <ellipse cx="176" cy="21" rx="7" ry="3.2" transform="rotate(24 176 21)" fill="#9eb79b"/>
+              <path d="M160 5 C165 12, 166 19, 160 27 C154 19, 155 12, 160 5Z" fill="#e99cb2" stroke="#a67c2c" stroke-width="1"/>
+              <path d="M160 27 C148 24, 142 16, 146 10 C152 13, 157 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <path d="M160 27 C172 24, 178 16, 174 10 C168 13, 163 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <circle cx="160" cy="20" r="2.2" fill="#f7e3a2"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="gallery">
+          <button class="gallery__nav gallery__nav--prev glass-plate" id="gallery-prev" type="button" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <div class="gallery__stage" id="gallery-stage" role="button" tabindex="0" aria-label="Open photo in fullscreen lightbox">
+            <img id="gallery-image" class="gallery__img" src="assets/images/gallery-1.jpg" alt="Couple portrait" />
+            <!-- Ornate baroque scalloped antique-gold portrait frame overlay -->
+            <div class="gallery__frame" aria-hidden="true">
+              <svg viewBox="0 0 360 480" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="galGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#9e7426"/>
+                    <stop offset="32%" stop-color="#f2dfa0"/>
+                    <stop offset="68%" stop-color="#b5892f"/>
+                    <stop offset="100%" stop-color="#8b621a"/>
+                  </linearGradient>
+                </defs>
+                <rect x="6" y="6" width="348" height="468" rx="26" fill="none" stroke="url(#galGold)" stroke-width="7"/>
+                <rect x="13" y="13" width="334" height="454" rx="20" fill="none" stroke="#fdfbf5" stroke-width="4"/>
+                <rect x="18" y="18" width="324" height="444" rx="16" fill="none" stroke="url(#galGold)" stroke-width="2"/>
+                <rect x="24" y="24" width="312" height="432" rx="12" fill="none" stroke="#e5a6b8" stroke-width="1.5"/>
+                <g transform="translate(180 12)">
+                  <ellipse rx="18" ry="8" fill="#fdfbf5" stroke="url(#galGold)" stroke-width="1.5"/>
+                  <circle r="5" fill="#f3c1cd" stroke="url(#galGold)" stroke-width="1.1"/>
+                  <circle r="2" fill="#fdfbf5"/>
+                </g>
+                <g transform="translate(180 468)">
+                  <ellipse rx="18" ry="8" fill="#fdfbf5" stroke="url(#galGold)" stroke-width="1.5"/>
+                  <circle r="5" fill="#f3c1cd" stroke="url(#galGold)" stroke-width="1.1"/>
+                  <circle r="2" fill="#fdfbf5"/>
+                </g>
+                <g transform="translate(12 240)">
+                  <ellipse rx="8" ry="18" fill="#fdfbf5" stroke="url(#galGold)" stroke-width="1.5"/>
+                  <circle r="4.5" fill="#fdfbf5" stroke="url(#galGold)" stroke-width="1.1"/>
+                </g>
+                <g transform="translate(348 240)">
+                  <ellipse rx="8" ry="18" fill="#fdfbf5" stroke="url(#galGold)" stroke-width="1.5"/>
+                  <circle r="4.5" fill="#fdfbf5" stroke="url(#galGold)" stroke-width="1.1"/>
+                </g>
+                <g transform="translate(26 26)">
+                  <circle r="11" fill="#e9a2b5" stroke="url(#galGold)" stroke-width="1.2"/>
+                  <circle cx="13" cy="-2" r="7" fill="#f6cbd7"/>
+                  <circle cx="-2" cy="13" r="7" fill="#f6cbd7"/>
+                  <circle r="3" fill="#fdfbf5"/>
+                </g>
+                <g transform="translate(334 26) scale(-1 1)">
+                  <circle r="11" fill="#e9a2b5" stroke="url(#galGold)" stroke-width="1.2"/>
+                  <circle cx="13" cy="-2" r="7" fill="#f6cbd7"/>
+                  <circle cx="-2" cy="13" r="7" fill="#f6cbd7"/>
+                  <circle r="3" fill="#fdfbf5"/>
+                </g>
+                <g transform="translate(26 454) scale(1 -1)">
+                  <circle r="11" fill="#e9a2b5" stroke="url(#galGold)" stroke-width="1.2"/>
+                  <circle cx="13" cy="-2" r="7" fill="#f6cbd7"/>
+                  <circle cx="-2" cy="13" r="7" fill="#f6cbd7"/>
+                  <circle r="3" fill="#fdfbf5"/>
+                </g>
+                <g transform="translate(334 454) scale(-1 -1)">
+                  <circle r="11" fill="#e9a2b5" stroke="url(#galGold)" stroke-width="1.2"/>
+                  <circle cx="13" cy="-2" r="7" fill="#f6cbd7"/>
+                  <circle cx="-2" cy="13" r="7" fill="#f6cbd7"/>
+                  <circle r="3" fill="#fdfbf5"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <button class="gallery__nav gallery__nav--next glass-plate" id="gallery-next" type="button" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <p class="gallery__caption" id="gallery-caption">Hand in hand</p>
+        <div class="gallery__dots" id="gallery-dots" role="tablist" aria-label="Gallery slides"></div>
+        <div class="gallery__thumbs" id="gallery-thumbs"></div>
+      </div>
+    </section>
+
+    <!-- ============ LIGHTBOX MODAL ============ -->
+    <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery Lightbox" hidden>
+      <button id="lightbox-close" class="lightbox__close glass-plate" type="button" aria-label="Close lightbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <button id="lightbox-prev" class="lightbox__nav lightbox__nav--prev glass-plate" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img id="lightbox-image" class="lightbox__img" src="" alt="" />
+        <figcaption id="lightbox-caption" class="lightbox__caption"></figcaption>
+      </figure>
+      <button id="lightbox-next" class="lightbox__nav lightbox__nav--next glass-plate" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- ============ SECTION 6: RSVP ============ -->
+    <section class="band band--rsvp" id="rsvp">
+      <div class="wrap wrap--slim">
+        <header class="head">
+          <h2 class="head__title">Will you come?</h2>
+          <p class="head__note">A seat at our table is already yours</p>
+          <div class="flourish" aria-hidden="true">
+            <svg viewBox="0 0 320 34" fill="none">
+              <path d="M12 17 C42 17, 62 6, 86 12 C104 16, 114 25, 134 18 M48 16 C64 26, 84 28, 102 18 M92 12 C104 4, 120 7, 130 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M308 17 C278 17, 258 6, 234 12 C216 16, 206 25, 186 18 M272 16 C256 26, 236 28, 218 18 M228 12 C216 4, 200 7, 190 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="144" cy="21" rx="7" ry="3.2" transform="rotate(-24 144 21)" fill="#9eb79b"/>
+              <ellipse cx="176" cy="21" rx="7" ry="3.2" transform="rotate(24 176 21)" fill="#9eb79b"/>
+              <path d="M160 5 C165 12, 166 19, 160 27 C154 19, 155 12, 160 5Z" fill="#e99cb2" stroke="#a67c2c" stroke-width="1"/>
+              <path d="M160 27 C148 24, 142 16, 146 10 C152 13, 157 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <path d="M160 27 C172 24, 178 16, 174 10 C168 13, 163 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <circle cx="160" cy="20" r="2.2" fill="#f7e3a2"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="reply plate paper-grain">
+          <form id="rsvp-form" class="rsvp-form">
+            <div class="field">
+              <label for="rsvp-name">Your Name</label>
+              <input id="rsvp-name" name="name" type="text" placeholder="Full name" required />
+            </div>
+
+            <div class="field">
+              <label for="rsvp-phone">Phone Number</label>
+              <input id="rsvp-phone" name="phone" type="tel" placeholder="+91 ..." required />
+            </div>
+
+            <div class="field">
+              <span class="field__label">Will you be there?</span>
+              <div class="choice-pair">
+                <button type="button" class="choice-btn is-active" data-attend="yes" aria-pressed="true">
+                  Joyfully Yes
+                </button>
+                <button type="button" class="choice-btn" data-attend="no" aria-pressed="false">
+                  Regretfully No
+                </button>
+              </div>
+            </div>
+
+            <div class="field" id="rsvp-guests-field">
+              <label for="rsvp-guests">Number of Guests</label>
+              <input id="rsvp-guests" name="guests" type="number" min="1" max="10" value="1" />
+            </div>
+
+            <div class="field">
+              <label for="rsvp-message">A Message for Us</label>
+              <textarea id="rsvp-message" name="message" rows="3" placeholder="Your blessings &amp; wishes..."></textarea>
+            </div>
+
+            <button id="rsvp-send" type="submit" class="btn-solid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+              <span id="rsvp-send-label">Send RSVP</span>
+            </button>
+          </form>
+
+          <!-- Confirmed state -->
+          <div id="rsvp-thanks" class="rsvp-result" hidden>
+            <div class="rsvp-result__icon rsvp-result__icon--heart" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <h3 class="rsvp-result__title">We cannot wait to celebrate with you!</h3>
+            <p class="rsvp-result__text" id="rsvp-thanks-text">Your response has been saved with love.</p>
+            <button type="button" class="pill-btn" id="rsvp-reset-yes">Edit / Send another</button>
+          </div>
+
+          <!-- Regrets state -->
+          <div id="rsvp-regrets" class="rsvp-result" hidden>
+            <div class="rsvp-result__icon rsvp-result__icon--lantern" aria-hidden="true">
+              <svg viewBox="0 0 40 54" fill="none">
+                <path d="M12 10 Q20 2 28 10 L32 34 Q20 42 8 34 Z" fill="#f8d8bf" stroke="#c89e47" stroke-width="1.5"/>
+                <circle cx="20" cy="24" r="6" fill="#fff2cc"/>
+                <line x1="20" y1="38" x2="20" y2="50" stroke="#c89e47" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 class="rsvp-result__title">We will miss you, <span id="rsvp-regret-name">friend</span>.</h3>
+            <p class="rsvp-result__text">Would you like us to send a glowing wish lantern into the sky in your name?</p>
+            <div class="rsvp-result__actions">
+              <button type="button" class="btn-solid" id="rsvp-send-lantern">Send it up for me</button>
+              <button type="button" class="pill-btn" id="rsvp-reset-no">Edit / Send another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 7: CLOSING SKY (COUNTDOWN + FOOTER) ============ -->
+    <div class="closing">
+      <div class="closing__bg" aria-hidden="true">
+        <img src="assets/images/sunset-sky.jpg" alt="" class="closing__sky" />
+      </div>
+      <div class="closing__wash" aria-hidden="true"></div>
+      <div class="aurora aurora--1" aria-hidden="true"></div>
+      <div class="aurora aurora--2" aria-hidden="true"></div>
+      <div class="aurora aurora--3" aria-hidden="true"></div>
+
+      <!-- 7A. COUNTDOWN -->
+      <section class="finale" id="countdown">
+        <div class="wrap">
+          <header class="head">
+            <p class="finale__eyebrow">Counting Down to</p>
+            <h2 class="finale__forever">Forever</h2>
+            <div class="flourish flourish--tiny" aria-hidden="true">
+              <svg viewBox="0 0 260 22" fill="none">
+                <path d="M10 11 L114 11 M146 11 L250 11" stroke="url(#flGold)" stroke-width="1.3"/>
+                <path d="M130 3 L137 11 L130 19 L123 11 Z" fill="#163570" stroke="#c89e47" stroke-width="1.1"/>
+                <circle cx="114" cy="11" r="2" fill="#c89e47"/>
+                <circle cx="146" cy="11" r="2" fill="#c89e47"/>
+              </svg>
+            </div>
+          </header>
+
+          <!-- Ornate Royal Pearl-and-Gold Garland with 4 Scalloped Sapphire & Gold Mughal Medallions -->
+          <div class="finale__frame">
+            <div class="finale__halo" aria-hidden="true"></div>
+            <svg class="garland-rope" viewBox="0 0 820 130" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="gRopeGold" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#9e7426"/>
+                  <stop offset="25%" stop-color="#f2dea0"/>
+                  <stop offset="50%" stop-color="#b5892f"/>
+                  <stop offset="75%" stop-color="#f5e4aa"/>
+                  <stop offset="100%" stop-color="#8c641c"/>
+                </linearGradient>
+                <radialGradient id="gPearl" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="62%" stop-color="#f6eedc"/>
+                  <stop offset="100%" stop-color="#c3aa7a"/>
+                </radialGradient>
+                <radialGradient id="gSapph" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#6086d1"/>
+                  <stop offset="55%" stop-color="#1f3b73"/>
+                  <stop offset="100%" stop-color="#0d1d42"/>
+                </radialGradient>
+              </defs>
+              <!-- Outer festooned gold chains -->
+              <path d="M24 22 Q155 110 296 42 Q352 14 410 18 Q468 14 524 42 Q665 110 796 22" fill="none" stroke="url(#gRopeGold)" stroke-width="2.6"/>
+              <path d="M24 22 Q155 82 296 42 Q352 40 410 18 Q468 40 524 42 Q665 82 796 22" fill="none" stroke="url(#gRopeGold)" stroke-width="1.6" opacity="0.8"/>
+              <!-- Pearl swags layered along the curves -->
+              <path d="M24 22 Q155 96 296 42" fill="none" stroke="url(#gPearl)" stroke-width="5.5" stroke-dasharray="0.5 14" stroke-linecap="round"/>
+              <path d="M296 42 Q352 28 410 18" fill="none" stroke="url(#gPearl)" stroke-width="5" stroke-dasharray="0.5 13" stroke-linecap="round"/>
+              <path d="M410 18 Q468 28 524 42" fill="none" stroke="url(#gPearl)" stroke-width="5" stroke-dasharray="0.5 13" stroke-linecap="round"/>
+              <path d="M524 42 Q665 96 796 22" fill="none" stroke="url(#gPearl)" stroke-width="5.5" stroke-dasharray="0.5 14" stroke-linecap="round"/>
+              <!-- Left anchor rosette & drop tassel -->
+              <g transform="translate(24 22)">
+                <circle r="13" fill="url(#gRopeGold)"/>
+                <circle r="7" fill="url(#gSapph)"/>
+                <circle r="2.2" fill="#f5e4aa"/>
+                <line x1="0" y1="13" x2="0" y2="86" stroke="url(#gRopeGold)" stroke-width="2"/>
+                <circle cx="0" cy="30" r="3" fill="url(#gPearl)"/>
+                <circle cx="0" cy="48" r="3" fill="url(#gPearl)"/>
+                <circle cx="0" cy="66" r="3" fill="url(#gPearl)"/>
+                <ellipse cx="0" cy="96" rx="6" ry="9" fill="url(#gPearl)" stroke="#9e7426" stroke-width="1"/>
+              </g>
+              <!-- Right anchor rosette & drop tassel -->
+              <g transform="translate(796 22)">
+                <circle r="13" fill="url(#gRopeGold)"/>
+                <circle r="7" fill="url(#gSapph)"/>
+                <circle r="2.2" fill="#f5e4aa"/>
+                <line x1="0" y1="13" x2="0" y2="86" stroke="url(#gRopeGold)" stroke-width="2"/>
+                <circle cx="0" cy="30" r="3" fill="url(#gPearl)"/>
+                <circle cx="0" cy="48" r="3" fill="url(#gPearl)"/>
+                <circle cx="0" cy="66" r="3" fill="url(#gPearl)"/>
+                <ellipse cx="0" cy="96" rx="6" ry="9" fill="url(#gPearl)" stroke="#9e7426" stroke-width="1"/>
+              </g>
+              <!-- Center ornate diamond filigree knot & drop -->
+              <g transform="translate(410 18)">
+                <path d="M0 -14 L18 0 L0 14 L-18 0 Z" fill="url(#gRopeGold)"/>
+                <circle r="5.5" fill="url(#gSapph)"/>
+                <line x1="0" y1="14" x2="0" y2="76" stroke="url(#gRopeGold)" stroke-width="2"/>
+                <circle cx="0" cy="32" r="3" fill="url(#gPearl)"/>
+                <circle cx="0" cy="52" r="3" fill="url(#gPearl)"/>
+                <ellipse cx="0" cy="84" rx="5.5" ry="8" fill="url(#gPearl)" stroke="#9e7426" stroke-width="1"/>
+              </g>
+              <!-- Side sapphire filigree knots -->
+              <g transform="translate(296 42)">
+                <path d="M0 -10 L13 0 L0 10 L-13 0 Z" fill="url(#gRopeGold)"/>
+                <circle r="4" fill="url(#gSapph)"/>
+              </g>
+              <g transform="translate(524 42)">
+                <path d="M0 -10 L13 0 L0 10 L-13 0 Z" fill="url(#gRopeGold)"/>
+                <circle r="4" fill="url(#gSapph)"/>
+              </g>
+              <!-- Intermediate hanging pearl drops -->
+              <g transform="translate(182 68)">
+                <line x1="0" y1="0" x2="0" y2="28" stroke="url(#gRopeGold)" stroke-width="1.6"/>
+                <circle cx="0" cy="28" r="5" fill="url(#gRopeGold)"/>
+                <ellipse cx="0" cy="40" rx="4.2" ry="6.2" fill="url(#gPearl)" stroke="#9e7426" stroke-width="0.9"/>
+              </g>
+              <g transform="translate(638 68)">
+                <line x1="0" y1="0" x2="0" y2="28" stroke="url(#gRopeGold)" stroke-width="1.6"/>
+                <circle cx="0" cy="28" r="5" fill="url(#gRopeGold)"/>
+                <ellipse cx="0" cy="40" rx="4.2" ry="6.2" fill="url(#gPearl)" stroke="#9e7426" stroke-width="0.9"/>
+              </g>
+            </svg>
+
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="medallion">
+                <span class="medallion__chain" aria-hidden="true"></span>
+                <div class="medallion__cartouche">
+                  <svg class="medallion__svg" viewBox="0 0 180 220" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#9e7426"/><stop offset="40%" stop-color="#f2dfa0"/><stop offset="70%" stop-color="#b5892f"/><stop offset="100%" stop-color="#8b621a"/>
+                      </linearGradient>
+                      <radialGradient id="mFace" cx="50%" cy="45%" r="58%">
+                        <stop offset="0%" stop-color="#fffef8"/><stop offset="78%" stop-color="#f8ecd4"/><stop offset="100%" stop-color="#edd9b4"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- Lobed Mughal scalloped cartouche -->
+                    <path d="M90 12 C108 32, 130 34, 146 52 C164 72, 168 92, 168 112 C168 134, 160 156, 142 174 C124 190, 108 194, 90 208 C72 194, 56 190, 38 174 C20 156, 12 134, 12 112 C12 92, 16 72, 34 52 C50 34, 72 32, 90 12 Z" fill="url(#mFace)" stroke="url(#mGold)" stroke-width="5"/>
+                    <path d="M90 22 C106 40, 126 42, 140 58 C156 76, 160 94, 160 112 C160 132, 152 152, 136 168 C120 182, 106 186, 90 198 C74 186, 60 182, 44 168 C28 152, 20 132, 20 112 C20 94, 24 76, 40 58 C54 42, 74 40, 90 22 Z" fill="none" stroke="#163570" stroke-width="5.5"/>
+                    <path d="M90 30 C104 46, 122 48, 134 62 C148 78, 152 94, 152 112 C152 130, 145 148, 130 162 C116 175, 104 179, 90 190 C76 179, 64 175, 50 162 C35 148, 28 130, 28 112 C28 94, 32 78, 46 62 C58 48, 76 46, 90 30 Z" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M90 38 C102 52, 118 54, 129 66 C142 80, 146 95, 146 112 C146 128, 139 144, 126 157 C113 168, 102 172, 90 182 C78 172, 67 168, 54 157 C41 144, 34 128, 34 112 C34 95, 38 80, 51 66 C62 54, 78 52, 90 38 Z" fill="none" stroke="#d9b766" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.85"/>
+                    <!-- Delicate filigree side accents -->
+                    <circle cx="20" cy="112" r="3" fill="url(#mGold)"/>
+                    <circle cx="160" cy="112" r="3" fill="url(#mGold)"/>
+                    <!-- Top sapphire cabochon crown -->
+                    <path d="M68 31 Q90 0 112 31 Q98 22 90 15 Q82 22 68 31 Z" fill="url(#mGold)" opacity="0.98"/>
+                    <ellipse cx="90" cy="22" rx="5.5" ry="7.5" fill="url(#gSapph)" stroke="#f2dfa0" stroke-width="1.2"/>
+                    <circle cx="77" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <circle cx="103" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <!-- Bottom pearl swags (double strand) -->
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#gPearl)" stroke-width="4.2" stroke-dasharray="0.5 10.5" stroke-linecap="round"/>
+                    <path d="M44 182 Q67 206 90 214 Q113 206 136 182" fill="none" stroke="url(#mGold)" stroke-width="1" opacity="0.85"/>
+                  </svg>
+                  <div class="medallion__content">
+                    <span class="cd__num" id="cd-days">00</span>
+                    <span class="cd__label">Days</span>
+                  </div>
+                </div>
+                <div class="medallion__drops" aria-hidden="true">
+                  <span class="m-drop" style="--dh:14px"></span>
+                  <span class="m-drop m-drop--lg" style="--dh:24px"></span>
+                  <span class="m-drop" style="--dh:14px"></span>
+                </div>
+              </div>
+              <div class="medallion">
+                <span class="medallion__chain" aria-hidden="true"></span>
+                <div class="medallion__cartouche">
+                  <svg class="medallion__svg" viewBox="0 0 180 220" aria-hidden="true">
+                    <path d="M90 12 C108 32, 130 34, 146 52 C164 72, 168 92, 168 112 C168 134, 160 156, 142 174 C124 190, 108 194, 90 208 C72 194, 56 190, 38 174 C20 156, 12 134, 12 112 C12 92, 16 72, 34 52 C50 34, 72 32, 90 12 Z" fill="url(#mFace)" stroke="url(#mGold)" stroke-width="5"/>
+                    <path d="M90 22 C106 40, 126 42, 140 58 C156 76, 160 94, 160 112 C160 132, 152 152, 136 168 C120 182, 106 186, 90 198 C74 186, 60 182, 44 168 C28 152, 20 132, 20 112 C20 94, 24 76, 40 58 C54 42, 74 40, 90 22 Z" fill="none" stroke="#163570" stroke-width="5.5"/>
+                    <path d="M90 30 C104 46, 122 48, 134 62 C148 78, 152 94, 152 112 C152 130, 145 148, 130 162 C116 175, 104 179, 90 190 C76 179, 64 175, 50 162 C35 148, 28 130, 28 112 C28 94, 32 78, 46 62 C58 48, 76 46, 90 30 Z" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M90 38 C102 52, 118 54, 129 66 C142 80, 146 95, 146 112 C146 128, 139 144, 126 157 C113 168, 102 172, 90 182 C78 172, 67 168, 54 157 C41 144, 34 128, 34 112 C34 95, 38 80, 51 66 C62 54, 78 52, 90 38 Z" fill="none" stroke="#d9b766" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.85"/>
+                    <circle cx="20" cy="112" r="3" fill="url(#mGold)"/>
+                    <circle cx="160" cy="112" r="3" fill="url(#mGold)"/>
+                    <path d="M68 31 Q90 0 112 31 Q98 22 90 15 Q82 22 68 31 Z" fill="url(#mGold)" opacity="0.98"/>
+                    <ellipse cx="90" cy="22" rx="5.5" ry="7.5" fill="url(#gSapph)" stroke="#f2dfa0" stroke-width="1.2"/>
+                    <circle cx="77" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <circle cx="103" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#gPearl)" stroke-width="4.2" stroke-dasharray="0.5 10.5" stroke-linecap="round"/>
+                    <path d="M44 182 Q67 206 90 214 Q113 206 136 182" fill="none" stroke="url(#mGold)" stroke-width="1" opacity="0.85"/>
+                  </svg>
+                  <div class="medallion__content">
+                    <span class="cd__num" id="cd-hours">00</span>
+                    <span class="cd__label">Hours</span>
+                  </div>
+                </div>
+                <div class="medallion__drops" aria-hidden="true">
+                  <span class="m-drop" style="--dh:14px"></span>
+                  <span class="m-drop m-drop--lg" style="--dh:24px"></span>
+                  <span class="m-drop" style="--dh:14px"></span>
+                </div>
+              </div>
+              <div class="medallion">
+                <span class="medallion__chain" aria-hidden="true"></span>
+                <div class="medallion__cartouche">
+                  <svg class="medallion__svg" viewBox="0 0 180 220" aria-hidden="true">
+                    <path d="M90 12 C108 32, 130 34, 146 52 C164 72, 168 92, 168 112 C168 134, 160 156, 142 174 C124 190, 108 194, 90 208 C72 194, 56 190, 38 174 C20 156, 12 134, 12 112 C12 92, 16 72, 34 52 C50 34, 72 32, 90 12 Z" fill="url(#mFace)" stroke="url(#mGold)" stroke-width="5"/>
+                    <path d="M90 22 C106 40, 126 42, 140 58 C156 76, 160 94, 160 112 C160 132, 152 152, 136 168 C120 182, 106 186, 90 198 C74 186, 60 182, 44 168 C28 152, 20 132, 20 112 C20 94, 24 76, 40 58 C54 42, 74 40, 90 22 Z" fill="none" stroke="#163570" stroke-width="5.5"/>
+                    <path d="M90 30 C104 46, 122 48, 134 62 C148 78, 152 94, 152 112 C152 130, 145 148, 130 162 C116 175, 104 179, 90 190 C76 179, 64 175, 50 162 C35 148, 28 130, 28 112 C28 94, 32 78, 46 62 C58 48, 76 46, 90 30 Z" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M90 38 C102 52, 118 54, 129 66 C142 80, 146 95, 146 112 C146 128, 139 144, 126 157 C113 168, 102 172, 90 182 C78 172, 67 168, 54 157 C41 144, 34 128, 34 112 C34 95, 38 80, 51 66 C62 54, 78 52, 90 38 Z" fill="none" stroke="#d9b766" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.85"/>
+                    <circle cx="20" cy="112" r="3" fill="url(#mGold)"/>
+                    <circle cx="160" cy="112" r="3" fill="url(#mGold)"/>
+                    <path d="M68 31 Q90 0 112 31 Q98 22 90 15 Q82 22 68 31 Z" fill="url(#mGold)" opacity="0.98"/>
+                    <ellipse cx="90" cy="22" rx="5.5" ry="7.5" fill="url(#gSapph)" stroke="#f2dfa0" stroke-width="1.2"/>
+                    <circle cx="77" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <circle cx="103" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#gPearl)" stroke-width="4.2" stroke-dasharray="0.5 10.5" stroke-linecap="round"/>
+                    <path d="M44 182 Q67 206 90 214 Q113 206 136 182" fill="none" stroke="url(#mGold)" stroke-width="1" opacity="0.85"/>
+                  </svg>
+                  <div class="medallion__content">
+                    <span class="cd__num" id="cd-mins">00</span>
+                    <span class="cd__label">Minutes</span>
+                  </div>
+                </div>
+                <div class="medallion__drops" aria-hidden="true">
+                  <span class="m-drop" style="--dh:14px"></span>
+                  <span class="m-drop m-drop--lg" style="--dh:24px"></span>
+                  <span class="m-drop" style="--dh:14px"></span>
+                </div>
+              </div>
+              <div class="medallion">
+                <span class="medallion__chain" aria-hidden="true"></span>
+                <div class="medallion__cartouche">
+                  <svg class="medallion__svg" viewBox="0 0 180 220" aria-hidden="true">
+                    <path d="M90 12 C108 32, 130 34, 146 52 C164 72, 168 92, 168 112 C168 134, 160 156, 142 174 C124 190, 108 194, 90 208 C72 194, 56 190, 38 174 C20 156, 12 134, 12 112 C12 92, 16 72, 34 52 C50 34, 72 32, 90 12 Z" fill="url(#mFace)" stroke="url(#mGold)" stroke-width="5"/>
+                    <path d="M90 22 C106 40, 126 42, 140 58 C156 76, 160 94, 160 112 C160 132, 152 152, 136 168 C120 182, 106 186, 90 198 C74 186, 60 182, 44 168 C28 152, 20 132, 20 112 C20 94, 24 76, 40 58 C54 42, 74 40, 90 22 Z" fill="none" stroke="#163570" stroke-width="5.5"/>
+                    <path d="M90 30 C104 46, 122 48, 134 62 C148 78, 152 94, 152 112 C152 130, 145 148, 130 162 C116 175, 104 179, 90 190 C76 179, 64 175, 50 162 C35 148, 28 130, 28 112 C28 94, 32 78, 46 62 C58 48, 76 46, 90 30 Z" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M90 38 C102 52, 118 54, 129 66 C142 80, 146 95, 146 112 C146 128, 139 144, 126 157 C113 168, 102 172, 90 182 C78 172, 67 168, 54 157 C41 144, 34 128, 34 112 C34 95, 38 80, 51 66 C62 54, 78 52, 90 38 Z" fill="none" stroke="#d9b766" stroke-width="0.9" stroke-dasharray="2.5 3.5" opacity="0.85"/>
+                    <circle cx="20" cy="112" r="3" fill="url(#mGold)"/>
+                    <circle cx="160" cy="112" r="3" fill="url(#mGold)"/>
+                    <path d="M68 31 Q90 0 112 31 Q98 22 90 15 Q82 22 68 31 Z" fill="url(#mGold)" opacity="0.98"/>
+                    <ellipse cx="90" cy="22" rx="5.5" ry="7.5" fill="url(#gSapph)" stroke="#f2dfa0" stroke-width="1.2"/>
+                    <circle cx="77" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <circle cx="103" cy="25" r="2.2" fill="url(#gPearl)"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#mGold)" stroke-width="1.6"/>
+                    <path d="M36 172 Q62 198 90 208 Q118 198 144 172" fill="none" stroke="url(#gPearl)" stroke-width="4.2" stroke-dasharray="0.5 10.5" stroke-linecap="round"/>
+                    <path d="M44 182 Q67 206 90 214 Q113 206 136 182" fill="none" stroke="url(#mGold)" stroke-width="1" opacity="0.85"/>
+                  </svg>
+                  <div class="medallion__content">
+                    <span class="cd__num" id="cd-secs">00</span>
+                    <span class="cd__label">Seconds</span>
+                  </div>
+                </div>
+                <div class="medallion__drops" aria-hidden="true">
+                  <span class="m-drop" style="--dh:14px"></span>
+                  <span class="m-drop m-drop--lg" style="--dh:24px"></span>
+                  <span class="m-drop" style="--dh:14px"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7B. SEND-OFF & FOOTER -->
+      <footer class="farewell" id="farewell">
+        <div class="lanterns lanterns--footer" id="footer-lanterns" aria-hidden="true"></div>
+        <div class="wish-layer" id="wish-layer" aria-hidden="true"></div>
+
+        <div class="farewell__inner">
+          <div class="flourish" aria-hidden="true">
+            <svg viewBox="0 0 320 34" fill="none">
+              <path d="M12 17 C42 17, 62 6, 86 12 C104 16, 114 25, 134 18 M48 16 C64 26, 84 28, 102 18 M92 12 C104 4, 120 7, 130 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M308 17 C278 17, 258 6, 234 12 C216 16, 206 25, 186 18 M272 16 C256 26, 236 28, 218 18 M228 12 C216 4, 200 7, 190 15" stroke="url(#flGold)" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="144" cy="21" rx="7" ry="3.2" transform="rotate(-24 144 21)" fill="#9eb79b"/>
+              <ellipse cx="176" cy="21" rx="7" ry="3.2" transform="rotate(24 176 21)" fill="#9eb79b"/>
+              <path d="M160 5 C165 12, 166 19, 160 27 C154 19, 155 12, 160 5Z" fill="#e99cb2" stroke="#a67c2c" stroke-width="1"/>
+              <path d="M160 27 C148 24, 142 16, 146 10 C152 13, 157 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <path d="M160 27 C172 24, 178 16, 174 10 C168 13, 163 20, 160 27Z" fill="#f5c9d6" stroke="#a67c2c" stroke-width="0.9"/>
+              <circle cx="160" cy="20" r="2.2" fill="#f7e3a2"/>
+            </svg>
+          </div>
+
+          <h2 class="farewell__lines">
+            <span data-bind="farewellLine1">Come early. Stay late.</span>
+            <em data-bind="farewellLine2">Dance badly with us.</em>
+          </h2>
+
+          <button id="release-wish" class="wish-btn glass-plate" type="button">
+            Release a Wish Lantern
+          </button>
+
+          <div class="farewell__signoff">
+            <p class="farewell__note" data-bind="signoffNote">With all our love</p>
+            <p class="farewell__names"><span data-bind="firstName1">Priya</span> &amp; <span data-bind="firstName2">Rohan</span></p>
+            <p class="farewell__families" data-bind="familiesLine">&amp; Our Families</p>
+          </div>
+
+          <div class="farewell__meta">
+            <p data-bind="weddingDateLongUpper">WEDNESDAY, 12 MAY 2027</p>
+            <p data-bind="venueNameUpper">HOTEL GRAND PALACE, JAIPUR</p>
+          </div>
+
+          <p class="farewell__heart">
+            Made with
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            for our people
+          </p>
+          <p class="farewell__credit" data-bind="footerCredit">Made with love for our family</p>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
